@@ -84,6 +84,8 @@ Channel types are concepts of the OntoPiA controlled vocabulary `https://w3id.or
 
 ## Terms added for CQp7.1–CQp7.3 (verified 2026-12-01)
 
+CQp7.1–CQp7.3 were withdrawn in 1.3.0 and the `pcam:` terms they introduced are deprecated (see `aop-extension-proposal.md`). The verification below is kept as a record; the reused AoP, POI and CLV terms were checked again, local and online, on 2026-12-03 for the proposal.
+
 Same method: local snapshot compared with the online release files on GitHub. All agree.
 
 | Term | Local file | Status | Signature (online) |

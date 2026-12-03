@@ -14,10 +14,6 @@
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
 @prefix a-loc:   <https://w3id.org/arco/ontology/location/> .
 @prefix schema:  <https://schema.org/> .
-@prefix poi:     <https://w3id.org/italia/onto/POI/> .
-@prefix clv:     <https://w3id.org/italia/onto/CLV/> .
-@prefix geo:     <http://www.opengis.net/ont/geosparql#> .
-@prefix poicat:  <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
@@ -122,58 +118,15 @@ ex:testCredentialService a cpsv:Service ;
     cpsv:hasChannel ex:testAppChannel , ex:testPostChannel .
 ex:testAppChannel a cpsv:Channel ; cpsv:hasChannelType channel:025 .
 ex:testPostChannel a cpsv:Channel ; cpsv:hasChannelType channel:0121 .
-# CQp7.1 / CQp7.2 / CQp7.3 (GeoSPARQL, run with Apache Jena: tests/geosparql)
-# Points are clv:Geometry nodes serialised with geo:asWKT, not clv:lat/clv:long:
-# in CLV both are sub-properties of clv:coordinate, which clv:Geometry limits to
-# one value, so a geometry with distinct latitude and longitude is inconsistent.
-# Track: a north-south line of about 11 km at longitude 10.0 (WGS84 lon/lat).
-# At latitude 44, 0.0125 degrees of longitude are about 1 km.
-ex:testPathway geo:hasGeometry ex:testTrack .
-ex:testTrack a geo:Geometry ;
-    geo:asWKT "LINESTRING(10.0 44.0, 10.0 44.1)"^^geo:wktLiteral .
-
+# Path plans per travelling method (used by CQp8.7 only through route:hasTripPlan).
+# The CQp7.x data (detour distances, geometries, first-aid posts, mobile
+# coverage) were removed in 1.3.0 with the withdrawal of CQp7.x.
 ex:testWalkingPlan a aop:PathPlan ;
     aop:hasTravellingMethod aop:Walking ;
-    route:hasRoute ex:testPathway ;
-    pcam:maxDetourDistance 2000.0 .
+    route:hasRoute ex:testPathway .
 ex:testCyclingPlan a aop:PathPlan ;
     aop:hasTravellingMethod aop:Cycling ;
-    route:hasRoute ex:testPathway ;
-    pcam:maxDetourDistance 10000.0 .
-
-ex:testStageA clv:hasGeometry ex:testStageAPoint ;
-    pcam:hasMobileCoverage pcam:FullMobileCoverage .
-ex:testStageAPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.0 44.0)"^^geo:wktLiteral .
-ex:testStageB clv:hasGeometry ex:testStageBPoint ;
-    pcam:hasMobileCoverage pcam:NoMobileCoverage .
-ex:testStageBPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.0 44.1)"^^geo:wktLiteral .
-
-# about 1.5 km from the track: within both thresholds
-ex:testViewpoint a poi:PointOfInterest ; poi:POIofficialName "Test viewpoint" ;
-    poi:hasPOICategory poicat:cat_7_geographical ; clv:hasGeometry ex:testViewpointPoint .
-ex:testViewpointPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.0187 44.05)"^^geo:wktLiteral .
-# about 5 km: cycling only
-ex:testMuseum a poi:PointOfInterest ; poi:POIofficialName "Test museum" ;
-    poi:hasPOICategory poicat:cat_6_travel ; clv:hasGeometry ex:testMuseumPoint .
-ex:testMuseumPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.0624 44.05)"^^geo:wktLiteral .
-# about 12 km: outside both thresholds
-ex:testFarRestaurant a poi:PointOfInterest ; poi:POIofficialName "Test far restaurant" ;
-    poi:hasPOICategory poicat:cat_3_food ; clv:hasGeometry ex:testFarRestaurantPoint .
-ex:testFarRestaurantPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.1499 44.05)"^^geo:wktLiteral .
-# first-aid posts: about 1 km (near stage B) and about 8 km (near stage A)
-ex:testFirstAidNear a poi:PointOfInterest ; poi:POIofficialName "Test first-aid post near" ;
-    poi:hasPOICategory pcam:FirstAidPost ; clv:hasGeometry ex:testFirstAidNearPoint .
-ex:testFirstAidNearPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.0125 44.09)"^^geo:wktLiteral .
-ex:testFirstAidFar a poi:PointOfInterest ; poi:POIofficialName "Test first-aid post far" ;
-    poi:hasPOICategory pcam:FirstAidPost ; clv:hasGeometry ex:testFirstAidFarPoint .
-ex:testFirstAidFarPoint a clv:Geometry ;
-    geo:asWKT "POINT(10.0999 44.0)"^^geo:wktLiteral .
+    route:hasRoute ex:testPathway .
 
 # CQp8.1-CQp8.7 (version 1.1, phase 4): a thematic route of another kind,
 # described as an aop:Path in its own right. Loop pathway (same first and

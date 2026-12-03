@@ -13,8 +13,6 @@
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
 @prefix schema:  <https://schema.org/> .
 @prefix cpsv:    <https://w3id.org/italia/onto/CPSV/> .
-@prefix poi:     <https://w3id.org/italia/onto/POI/> .
-@prefix clv:     <https://w3id.org/italia/onto/CLV/> .
 @prefix geo:     <http://www.opengis.net/ont/geosparql#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
@@ -124,11 +122,6 @@ pcsh:PathStageShape
     ] , [
         sh:path aop:hasSupportService ;
         sh:class aop:SupportService
-    ] , [
-        sh:path pcam:hasMobileCoverage ;
-        sh:maxCount 1 ;
-        sh:in ( pcam:FullMobileCoverage pcam:PartialMobileCoverage pcam:NoMobileCoverage ) ;
-        sh:message "A stage declares at most one mobile coverage level, taken from the pcam: coverage vocabulary (CQp7.3)."@en
     ] .
 
 pcsh:SupportServiceShape
@@ -282,50 +275,25 @@ pcsh:DateShape
         sh:datatype xsd:date
     ] .
 
-# --- Detour, first aid, mobile coverage (CQp7.1-CQp7.3) ---------------
+# --- Path plans and geometries -----------------------------------------
+# The shapes of CQp7.1-CQp7.3 (detour distance, categorised points of
+# interest, mobile coverage) were removed in 1.3.0 with the withdrawal of
+# CQp7.x (docs/aop-extension-proposal.md).
 pcsh:PathPlanShape
     a sh:NodeShape ;
     sh:targetClass aop:PathPlan ;
-    rdfs:comment "A path plan states one travelling method and at most one positive detour distance in metres (CQp7.1, CQp7.2)."@en ;
+    rdfs:comment "A path plan states one travelling method (CQp8.7: duration per travelling method)."@en ;
     sh:property [
         sh:path aop:hasTravellingMethod ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:class aop:TravellingMethod
-    ] , [
-        sh:path pcam:maxDetourDistance ;
-        sh:maxCount 1 ;
-        sh:datatype xsd:decimal ;
-        sh:minExclusive 0
-    ] .
-
-pcsh:CategorisedPointOfInterestShape
-    a sh:NodeShape ;
-    sh:targetSubjectsOf poi:hasPOICategory ;
-    rdfs:comment "A categorised point of interest needs a point geometry serialised as WKT to be found within a detour distance (CQp7.1-CQp7.3)."@en ;
-    sh:property [
-        sh:path clv:hasGeometry ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:node pcsh:PointGeometryShape ;
-        sh:severity sh:Warning ;
-        sh:message "Without one geometry with a geo:asWKT point the point of interest cannot be found by the detour queries."@en
-    ] .
-
-pcsh:PointGeometryShape
-    a sh:NodeShape ;
-    rdfs:comment "The point is serialised with geo:asWKT (GeoSPARQL, external reuse). clv:lat and clv:long are not used: both are sub-properties of clv:coordinate, which clv:Geometry limits to one value, so distinct latitude and longitude make the data inconsistent."@en ;
-    sh:property [
-        sh:path geo:asWKT ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:datatype geo:wktLiteral
     ] .
 
 pcsh:TrackShape
     a sh:NodeShape ;
     sh:targetSubjectsOf geo:hasGeometry ;
-    rdfs:comment "A track geometry (GeoSPARQL, external reuse) is serialised as one WKT literal (CQp7.1, CQp7.2)."@en ;
+    rdfs:comment "A track geometry in the case-study data (GeoSPARQL, external reuse) is serialised as one WKT literal. No competency question of version 1.3 uses the tracks; they are kept as case-study data."@en ;
     sh:property [
         sh:path ( geo:hasGeometry geo:asWKT ) ;
         sh:minCount 1 ;

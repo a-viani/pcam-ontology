@@ -281,6 +281,12 @@ pcam:hasIntangiblePractice a owl:ObjectProperty ;
 
 ---
 
+### Iteration 7 — Logistics of the path (CQp7.1–CQp7.3, versions 1.1–1.2; withdrawn in 1.3.0)
+
+**Stories.** Points of interest within the detour distance of the track per travelling method; first-aid posts; stages without mobile coverage. Designed and tested in 1.1 (`docs/cq-coverage.md`).
+
+**Review (2026-12-03).** The three stories describe the logistic structure of a path, which is the scope of Atlas of Paths, and not its cultural heritage, which is the scope of the profile. Author's decision: the stories leave pcam and become proposals for AoP (`docs/aop-extension-proposal.md`). The six terms are deprecated, not deleted, because their IRIs are published in releases with a DOI. No CQ of the profile depends on them; CQp8.7 keeps the path plans per travelling method, which are AoP terms.
+
 ### Iteration 8 — Thematic routes of any kind (CQp8.1–CQp8.7, version 1.1)
 
 **Story.** The author wants the profile to describe not only devotional walks but also archaeological loops, art-city itineraries and historical routes such as the partisan trails of the Appennino reggiano. A route of this kind is short, often a loop, has a theme, goes through heritage of a given type and through places of historical events.

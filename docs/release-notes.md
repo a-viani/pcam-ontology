@@ -1,3 +1,21 @@
+# pcam 1.3.0 (unreleased)
+
+Minor release in preparation. Three competency questions withdrawn, six terms deprecated, nothing added in `pcam:`. Data written for 1.2 that do not use the deprecated terms remain valid.
+
+**Withdrawn competency questions.** CQp7.1 (points of interest within the detour distance of the track, per travelling method), CQp7.2 (first-aid posts within that distance) and CQp7.3 (stages without mobile coverage and nearest first-aid post). They describe the logistics of a path, not its cultural heritage, and fit Atlas of Paths, whose scope is the logistic structure of a path (author's decision, 2026-12-03). They are proposed as extensions of Atlas of Paths, together with the gaps of AoP recorded in the competency-question document: [docs/aop-extension-proposal.md](aop-extension-proposal.md). The profile answers 25 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7).
+
+**Deprecated** (`owl:deprecated true`, `rdfs:seeAlso` the proposal, deprecation note added to `rdfs:comment` en/it; IRIs, labels, domains and ranges unchanged): `pcam:maxDetourDistance`, `pcam:hasMobileCoverage`, `pcam:FirstAidPost`, `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage`. They are not deleted because their IRIs are published in releases with a DOI; removal is planned for a future 2.0.
+
+**SHACL.** Removed: the `pcam:hasMobileCoverage` constraint of `pcsh:PathStageShape`, the `pcam:maxDetourDistance` constraint of `pcsh:PathPlanShape`, `pcsh:CategorisedPointOfInterestShape` and `pcsh:PointGeometryShape`. Kept: `pcsh:PathPlanShape` (one travelling method, used by CQp8.7) and `pcsh:TrackShape` (WKT of the track geometries kept in the case-study data).
+
+**Tests.** `tests/geosparql/` (Apache Jena GeoSPARQL, CQp7.x) and step 7 of `scripts/validate.py` removed; the three queries remain in the 1.2.0 release. The CQp7.x data were removed from `tests/fixtures/cq-fixture.ttl`; the negative fixture loses the two CQp7.x violations (11 expected). New check in step 2: deprecated `pcam:` terms must carry `rdfs:seeAlso`, and no case-study data or fixture may use them.
+
+**Case-study data.** `pcam:maxDetourDistance` removed from the two VMVS path plans. Path plans per travelling method and the track geometries (VMVS, Sentiero dei disertori) are kept: the plans are used by CQp8.7, the geometries are case-study data with no competency question in 1.3.
+
+**Imports.** Unchanged. No import served only CQp7.x: POI and CLV come in through AoP. GeoSPARQL was never imported; it remains only in the case-study track geometries and in `pcsh:TrackShape`, as external reuse.
+
+**Migration from 1.2.** Data using the deprecated terms remain consistent with 1.3 (the terms still exist) but are no longer covered by the profile's shapes or tests.
+
 # pcam 1.2.0
 
 Minor release (2026-12-03). One change to an existing axiom; no term added or deprecated. Data written for 1.1 remain valid.

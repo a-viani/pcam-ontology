@@ -9,8 +9,6 @@ Steps
      closure plus the case-study data and the test fixture.
   5. SHACL: the profile shapes against VMVS data and the test fixture.
   6. SPARQL: one query per competency question, compared with expected rows.
-  7. GeoSPARQL: the spatial competency questions (CQp7.x), run with Apache Jena
-     GeoSPARQL (tests/geosparql), because rdflib has no spatial functions.
 
 Imports are resolved through ontology/latest/catalog-v001.xml to the official release files on
 GitHub (ICCD-MiBACT/ArCo and italia/daf-ontologie-vocabolari-controllati), kept
@@ -33,9 +31,7 @@ DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "instance-data" / "
         ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
-EXPECTED_INVALID_VIOLATIONS = 13
-GEO_DIR = ROOT / "tests" / "geosparql"
-GEO_LIB = ROOT / ".cache" / "geosparql-lib"
+EXPECTED_INVALID_VIOLATIONS = 11
 
 PCAM = Namespace("https://w3id.org/pcam/")
 PCAM_ONTOLOGY = rdflib.URIRef("https://w3id.org/pcam")
@@ -137,6 +133,14 @@ def main():
         for t in onto.subjects(RDF.type, k):
             if str(t).startswith(str(PCAM)) and not list(onto.objects(t, PCAM.competencyQuestion)):
                 fail(f"{t.n3(onto.namespace_manager)} is not linked to a competency question")
+    deprecated = {s for s in onto.subjects(OWL.deprecated, rdflib.Literal(True)) if str(s).startswith(str(PCAM))}
+    for t in sorted(deprecated):
+        if not list(onto.objects(t, RDFS.seeAlso)):
+            fail(f"deprecated {t.n3(onto.namespace_manager)} lacks rdfs:seeAlso")
+    for d in DATA:
+        used = {x for tr in graphs[d] for x in tr} & deprecated
+        if used:
+            fail(f"{d.relative_to(ROOT)} uses deprecated terms: {sorted(u.n3(onto.namespace_manager) for u in used)}")
     for p in (OWL.versionInfo, OWL.versionIRI, OWL.imports):
         if not list(onto.objects(PCAM_ONTOLOGY, p)):
             fail(f"ontology header lacks {p}")
@@ -226,46 +230,6 @@ def main():
     if missing:
         fail(f"expected results without a query: {sorted(missing)}")
 
-    # 7. GeoSPARQL competency-question tests ---------------------------
-    step("7. GeoSPARQL competency-question tests (Apache Jena)")
-    run_geosparql(kb)
-
-
-def run_geosparql(kb):
-    """Run tests/geosparql/cq/*.rq with Apache Jena GeoSPARQL on the data files.
-
-    Only the data (VMVS and fixture) are loaded: the spatial queries use asserted
-    types and need no reasoning.
-    """
-    import subprocess
-    if not any(GEO_LIB.glob("jena-geosparql-*.jar")):
-        res = subprocess.run(["mvn", "-q", "-f", str(GEO_DIR / "pom.xml"), "dependency:copy-dependencies",
-                              f"-DoutputDirectory={GEO_LIB}"], capture_output=True, text=True)
-        if res.returncode != 0:
-            fail(f"GeoSPARQL: could not download Apache Jena\n{(res.stdout + res.stderr)[-2000:]}")
-            return
-    expected = json.loads((GEO_DIR / "cq" / "expected.json").read_text())
-    queries = sorted((GEO_DIR / "cq").glob("*.rq"))
-    for rq in queries:
-        cq = rq.stem
-        res = subprocess.run(["java", "-cp", f"{GEO_LIB}/*", str(GEO_DIR / "RunGeoSparql.java"), str(rq),
-                              *[str(d) for d in DATA]], capture_output=True, text=True)
-        try:
-            out = json.loads(res.stdout)
-        except json.JSONDecodeError:
-            fail(f"{cq}: Jena failed\n{res.stderr[-2000:]}")
-            continue
-        names = out["head"]["vars"]
-        got = sorted([[shorten(kb, rdflib.URIRef(b[v]["value"]) if b[v]["type"] == "uri" else rdflib.Literal(b[v]["value"]))
-                       if v in b else None for v in names] for b in out["results"]["bindings"]])
-        exp = sorted(expected.get(cq, []))
-        if got == exp:
-            print(f"  ok   {cq} ({len(got)} rows)")
-        else:
-            fail(f"{cq}: expected {exp}, got {got}")
-    missing = set(expected) - {p.stem for p in queries}
-    if missing:
-        fail(f"expected results without a query: {sorted(missing)}")
 
 
 def shorten(g, v):

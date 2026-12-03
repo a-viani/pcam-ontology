@@ -6,7 +6,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 
 - Namespace: `https://w3id.org/pcam/` (prefix `pcam:`)
 - Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.2.0` (prior version `https://w3id.org/pcam/1.1.0`)
-- Status: 1.2.0 (released 2026-12-03). Covers 28 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp7.1–CQp7.3, CQp8.1–CQp8.7); see [docs/release-notes.md](docs/release-notes.md)
+- Status: 1.2.0 (released 2026-12-03). The `main` branch prepares 1.3.0: 25 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7); the logistic CQp7.1–CQp7.3 are withdrawn and proposed as extensions of Atlas of Paths ([docs/aop-extension-proposal.md](docs/aop-extension-proposal.md)), and their six terms are deprecated. See [docs/release-notes.md](docs/release-notes.md)
 - License: [CC BY 4.0](License)
 - DOI (all versions): [10.5281/zenodo.24713628](https://doi.org/10.5281/zenodo.24713628). Release 1.0.0: [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629); release 1.0.1: [10.5281/zenodo.24717311](https://doi.org/10.5281/zenodo.24717311); release 1.1.0: [10.5281/zenodo.24748819](https://doi.org/10.5281/zenodo.24748819); release 1.2.0: [10.5281/zenodo.24773193](https://doi.org/10.5281/zenodo.24773193)
 
@@ -19,9 +19,8 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `instance-data/vmvs/` | Case-study data for the Via Matildica del Volto Santo (verified facts only). |
 | `instance-data/disertori/` | Second case study: the Sentiero dei disertori (Istoreco partisan trail, Appennino reggiano), for the thematic-route CQs (CQp8.x). Track from Progetto MEMO (ANPI), CC BY 4.0. |
 | `tests/cq/` | One SPARQL query per competency question and the expected results. |
-| `tests/geosparql/` | Spatial competency questions (CQp7.x, detour and first aid) with their expected results, run with Apache Jena GeoSPARQL (test-only `pom.xml` and `RunGeoSparql.java`). |
 | `tests/fixtures/` | Synthetic test fixtures (example.org IRIs, not case-study data): one that must conform and one that must be rejected. |
-| `docs/` | CQ coverage, eXtreme Design iterations, verification of reused terms, validation notes. |
+| `docs/` | CQ coverage, eXtreme Design iterations, verification of reused terms, validation notes, proposed extensions for Atlas of Paths. |
 | `vocabularies/` | Controlled vocabularies (placeholder). |
 | `ontology/latest/imports/` | Unchanged local copies of the imported ArCo and OntoPiA release files, used through `catalog-v001.xml`. |
 | `scripts/` | Validation, build, site and import-refresh tooling. |
@@ -44,11 +43,9 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 | `pcam:CulturalRoute` | individual of `a-dd:CulturalPropertyType` | — |
 | `pcam:IssuerRole`, `pcam:DistributorRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
 | `pcam:DocumentIssuanceService` | individual of `aop:ServiceType` | CQp4.3 |
-| `pcam:maxDetourDistance` | datatype property, `aop:PathPlan` → `xsd:decimal` (metres) | CQp7.1, CQp7.2 |
-| `pcam:hasMobileCoverage` | object property, `aop:PathStage` → `l0:Characteristic` | CQp7.3 |
-| `pcam:FirstAidPost` | individual of `poi:PointOfInterestCategory` | CQp7.2, CQp7.3 |
-| `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage` | individuals of `l0:Characteristic` | CQp7.3 |
 | `pcam:competencyQuestion` | annotation property linking terms to CQs | — |
+
+**Deprecated in 1.3.0** (`owl:deprecated true`, kept because their IRIs are published; removal planned for 2.0): `pcam:maxDetourDistance`, `pcam:hasMobileCoverage`, `pcam:FirstAidPost`, `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage`. They answered the logistic CQp7.1–CQp7.3 (detour distance, first-aid posts, mobile coverage), withdrawn from the profile because they describe the logistics of a path rather than its cultural heritage. They are proposed as extensions of Atlas of Paths in [docs/aop-extension-proposal.md](docs/aop-extension-proposal.md).
 
 CQp4.4 (1.1) adds no `pcam:` term: it reuses CPSV-AP_IT (`cpsv:Service`, `cpsv:hasChannel`, `cpsv:Channel`) with the OntoPiA channel vocabulary.
 

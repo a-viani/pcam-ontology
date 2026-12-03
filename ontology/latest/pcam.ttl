@@ -36,8 +36,8 @@
                   "pcam: profilo applicativo per il patrimonio culturale dei cammini"@it ;
     rdfs:label "pcam: application profile for the cultural heritage of walking routes"@en ,
                "pcam: profilo applicativo per il patrimonio culturale dei cammini"@it ;
-    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.2 answers 28 competency questions (CQp1.1-CQp6.4, CQp4.4, CQp7.1-CQp7.3, CQp8.1-CQp8.7): CQp4.2 relates issuing and distributing agents to each attestation document; CQp4.4 describes the channels through which a document is obtained, reusing the public-service ontology CPSV-AP_IT; CQp7.x cover detours, first aid and mobile coverage; CQp8.x cover thematic routes of any kind (archaeological, artistic, historical), with their theme, loops, old towns, heritage, historical events, length and duration."@en ,
-                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.2 risponde a 28 competency question (CQp1.1-CQp6.4, CQp4.4, CQp7.1-CQp7.3, CQp8.1-CQp8.7): CQp4.2 collega gli enti emittenti e distributori a ciascun documento di attestazione; CQp4.4 descrive i canali attraverso cui si ottiene un documento, riusando l'ontologia dei servizi pubblici CPSV-AP_IT; le CQp7.x riguardano deviazioni, primo soccorso e copertura di rete; le CQp8.x riguardano percorsi tematici di ogni tipo (archeologici, artistici, storici), con tema, anelli, centri storici, beni, eventi storici, lunghezza e durata."@it ;
+    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.3 answers 25 competency questions (CQp1.1-CQp6.4, CQp4.4, CQp8.1-CQp8.7): CQp4.2 relates issuing and distributing agents to each attestation document; CQp4.4 describes the channels through which a document is obtained, reusing the public-service ontology CPSV-AP_IT; the logistic CQp7.x on detours, first aid and mobile coverage, answered in versions 1.1 and 1.2, are withdrawn and proposed as extensions of Atlas of Paths, and their terms are deprecated; CQp8.x cover thematic routes of any kind (archaeological, artistic, historical), with their theme, loops, old towns, heritage, historical events, length and duration."@en ,
+                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.3 risponde a 25 competency question (CQp1.1-CQp6.4, CQp4.4, CQp8.1-CQp8.7): CQp4.2 collega gli enti emittenti e distributori a ciascun documento di attestazione; CQp4.4 descrive i canali attraverso cui si ottiene un documento, riusando l'ontologia dei servizi pubblici CPSV-AP_IT; le CQp7.x logistiche su deviazioni, primo soccorso e copertura di rete, coperte dalle versioni 1.1 e 1.2, sono ritirate e proposte come estensioni di Atlas of Paths, e i loro termini sono deprecati; le CQp8.x riguardano percorsi tematici di ogni tipo (archeologici, artistici, storici), con tema, anelli, centri storici, beni, eventi storici, lunghezza e durata."@it ;
     dcterms:description "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route of any type (devotional, historical, archaeological, artistic) can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition."@en ,
                         "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino di qualsiasi tipo (devozionale, storico, archeologico, artistico) possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale."@it ;
     dcterms:creator "Andrea Viani" ;
@@ -205,14 +205,12 @@ pcam:DocumentIssuanceService
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 # ---------------------------------------------------------------------
-#  Detour, first aid and mobile coverage (CQp7.1-CQp7.3)
-#  The detour buffer is computed at query time from the geometries
-#  (track: GeoSPARQL geo:hasGeometry/geo:asWKT on aop:Pathway; points:
-#  clv:hasGeometry, serialised with geo:asWKT because clv:lat and clv:long,
-#  both sub-properties of clv:coordinate, cannot take distinct values on a
-#  clv:Geometry limited to one clv:coordinate). Only the distance threshold
-#  per travelling method, the first-aid category and the declared
-#  mobile coverage of a stage are modelled.
+#  Deprecated terms (version 1.3.0): detour, first aid and mobile coverage
+#  CQp7.1-CQp7.3 were withdrawn from the profile on 2026-12-03 (author's
+#  decision): they describe the logistics of a path, not its cultural
+#  heritage, and are proposed as extensions of Atlas of Paths (see
+#  docs/aop-extension-proposal.md). The terms stay, owl:deprecated, because
+#  their IRIs are published in releases with a DOI; removal only in 2.0.
 # ---------------------------------------------------------------------
 
 pcam:maxDetourDistance
@@ -220,9 +218,11 @@ pcam:maxDetourDistance
     rdfs:domain aop:PathPlan ;
     rdfs:range xsd:decimal ;
     rdfs:label "maximum detour distance"@en , "distanza massima di deviazione"@it ;
-    rdfs:comment "Maximum distance, in metres, from the track of the path within which points of interest are considered reachable with a detour by whoever follows the path plan. The travelling method of the plan is given by aop:hasTravellingMethod. The distance is a threshold used at query time; the buffer itself is not stored."@en ,
-                 "Distanza massima, in metri, dal tracciato del cammino entro la quale i punti di interesse sono considerati raggiungibili con una deviazione da chi segue il piano di percorrenza. La modalità di percorrenza del piano è data da aop:hasTravellingMethod. La distanza è una soglia usata al momento dell'interrogazione; il buffer non viene memorizzato."@it ;
+    rdfs:comment "Maximum distance, in metres, from the track of the path within which points of interest are considered reachable with a detour by whoever follows the path plan. The travelling method of the plan is given by aop:hasTravellingMethod. The distance is a threshold used at query time; the buffer itself is not stored. Deprecated in version 1.3.0: the competency questions it answered (CQp7.x) were withdrawn from the profile and proposed as an extension of Atlas of Paths; see rdfs:seeAlso. Kept for the stability of published IRIs; it will be removed in version 2.0."@en ,
+                 "Distanza massima, in metri, dal tracciato del cammino entro la quale i punti di interesse sono considerati raggiungibili con una deviazione da chi segue il piano di percorrenza. La modalità di percorrenza del piano è data da aop:hasTravellingMethod. La distanza è una soglia usata al momento dell'interrogazione; il buffer non viene memorizzato. Deprecato nella versione 1.3.0: le competency question a cui rispondeva (CQp7.x) sono state ritirate dal profilo e proposte come estensione di Atlas of Paths; si veda rdfs:seeAlso. Mantenuto per la stabilità degli IRI pubblicati; sarà rimosso nella versione 2.0."@it ;
     pcam:competencyQuestion "CQp7.1" , "CQp7.2" ;
+    owl:deprecated true ;
+    rdfs:seeAlso <https://github.com/a-viani/pcam-ontology/blob/main/docs/aop-extension-proposal.md> ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 pcam:hasMobileCoverage
@@ -230,9 +230,11 @@ pcam:hasMobileCoverage
     rdfs:domain aop:PathStage ;
     rdfs:range l0:Characteristic ;
     rdfs:label "has mobile coverage"@en , "ha copertura di rete mobile"@it ;
-    rdfs:comment "Relates a path stage to the level of mobile network coverage declared for it by the data provider (pcam:FullMobileCoverage, pcam:PartialMobileCoverage, pcam:NoMobileCoverage). It is a declaration for the whole stage, not a measurement: coverage maps of the operators are external data."@en ,
-                 "Collega una tappa al livello di copertura di rete mobile dichiarato per essa da chi fornisce i dati (pcam:FullMobileCoverage, pcam:PartialMobileCoverage, pcam:NoMobileCoverage). È una dichiarazione per l'intera tappa, non una misura: le mappe di copertura degli operatori sono dati esterni."@it ;
+    rdfs:comment "Relates a path stage to the level of mobile network coverage declared for it by the data provider (pcam:FullMobileCoverage, pcam:PartialMobileCoverage, pcam:NoMobileCoverage). It is a declaration for the whole stage, not a measurement: coverage maps of the operators are external data. Deprecated in version 1.3.0: the competency questions it answered (CQp7.x) were withdrawn from the profile and proposed as an extension of Atlas of Paths; see rdfs:seeAlso. Kept for the stability of published IRIs; it will be removed in version 2.0."@en ,
+                 "Collega una tappa al livello di copertura di rete mobile dichiarato per essa da chi fornisce i dati (pcam:FullMobileCoverage, pcam:PartialMobileCoverage, pcam:NoMobileCoverage). È una dichiarazione per l'intera tappa, non una misura: le mappe di copertura degli operatori sono dati esterni. Deprecato nella versione 1.3.0: le competency question a cui rispondeva (CQp7.x) sono state ritirate dal profilo e proposte come estensione di Atlas of Paths; si veda rdfs:seeAlso. Mantenuto per la stabilità degli IRI pubblicati; sarà rimosso nella versione 2.0."@it ;
     pcam:competencyQuestion "CQp7.3" ;
+    owl:deprecated true ;
+    rdfs:seeAlso <https://github.com/a-viani/pcam-ontology/blob/main/docs/aop-extension-proposal.md> ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 pcam:FirstAidPost
@@ -240,31 +242,39 @@ pcam:FirstAidPost
     poi:POIcategoryName "First-aid post"@en , "Posto di primo soccorso"@it ;
     skos:broader <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_8_publicservice> ;
     rdfs:label "First-aid post"@en , "Posto di primo soccorso"@it ;
-    rdfs:comment "Point of interest category for places where first aid is provided to people who are injured or taken ill. Narrower than the category Other public services of the OntoPiA POI category vocabulary, which has no first-aid category."@en ,
-                 "Categoria di punto di interesse per i luoghi in cui viene prestato primo soccorso a persone ferite o colte da malore. Più specifica della categoria Settore altri servizi pubblici del vocabolario OntoPiA delle categorie POI, che non ha una categoria per il primo soccorso."@it ;
+    rdfs:comment "Point of interest category for places where first aid is provided to people who are injured or taken ill. Narrower than the category Other public services of the OntoPiA POI category vocabulary, which has no first-aid category. Deprecated in version 1.3.0: the competency questions it answered (CQp7.x) were withdrawn from the profile and proposed as an extension of Atlas of Paths; see rdfs:seeAlso. Kept for the stability of published IRIs; it will be removed in version 2.0."@en ,
+                 "Categoria di punto di interesse per i luoghi in cui viene prestato primo soccorso a persone ferite o colte da malore. Più specifica della categoria Settore altri servizi pubblici del vocabolario OntoPiA delle categorie POI, che non ha una categoria per il primo soccorso. Deprecato nella versione 1.3.0: le competency question a cui rispondeva (CQp7.x) sono state ritirate dal profilo e proposte come estensione di Atlas of Paths; si veda rdfs:seeAlso. Mantenuto per la stabilità degli IRI pubblicati; sarà rimosso nella versione 2.0."@it ;
     pcam:competencyQuestion "CQp7.2" , "CQp7.3" ;
+    owl:deprecated true ;
+    rdfs:seeAlso <https://github.com/a-viani/pcam-ontology/blob/main/docs/aop-extension-proposal.md> ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 pcam:FullMobileCoverage
     a owl:NamedIndividual , l0:Characteristic ;
     rdfs:label "Full mobile coverage"@en , "Copertura di rete mobile completa"@it ;
-    rdfs:comment "Mobile network coverage level of a stage covered along its whole length."@en ,
-                 "Livello di copertura di rete mobile di una tappa coperta per tutta la sua lunghezza."@it ;
+    rdfs:comment "Mobile network coverage level of a stage covered along its whole length. Deprecated in version 1.3.0: the competency questions it answered (CQp7.x) were withdrawn from the profile and proposed as an extension of Atlas of Paths; see rdfs:seeAlso. Kept for the stability of published IRIs; it will be removed in version 2.0."@en ,
+                 "Livello di copertura di rete mobile di una tappa coperta per tutta la sua lunghezza. Deprecato nella versione 1.3.0: le competency question a cui rispondeva (CQp7.x) sono state ritirate dal profilo e proposte come estensione di Atlas of Paths; si veda rdfs:seeAlso. Mantenuto per la stabilità degli IRI pubblicati; sarà rimosso nella versione 2.0."@it ;
     pcam:competencyQuestion "CQp7.3" ;
+    owl:deprecated true ;
+    rdfs:seeAlso <https://github.com/a-viani/pcam-ontology/blob/main/docs/aop-extension-proposal.md> ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 pcam:PartialMobileCoverage
     a owl:NamedIndividual , l0:Characteristic ;
     rdfs:label "Partial mobile coverage"@en , "Copertura di rete mobile parziale"@it ;
-    rdfs:comment "Mobile network coverage level of a stage with one or more sections without coverage."@en ,
-                 "Livello di copertura di rete mobile di una tappa con uno o più tratti privi di copertura."@it ;
+    rdfs:comment "Mobile network coverage level of a stage with one or more sections without coverage. Deprecated in version 1.3.0: the competency questions it answered (CQp7.x) were withdrawn from the profile and proposed as an extension of Atlas of Paths; see rdfs:seeAlso. Kept for the stability of published IRIs; it will be removed in version 2.0."@en ,
+                 "Livello di copertura di rete mobile di una tappa con uno o più tratti privi di copertura. Deprecato nella versione 1.3.0: le competency question a cui rispondeva (CQp7.x) sono state ritirate dal profilo e proposte come estensione di Atlas of Paths; si veda rdfs:seeAlso. Mantenuto per la stabilità degli IRI pubblicati; sarà rimosso nella versione 2.0."@it ;
     pcam:competencyQuestion "CQp7.3" ;
+    owl:deprecated true ;
+    rdfs:seeAlso <https://github.com/a-viani/pcam-ontology/blob/main/docs/aop-extension-proposal.md> ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 pcam:NoMobileCoverage
     a owl:NamedIndividual , l0:Characteristic ;
     rdfs:label "No mobile coverage"@en , "Nessuna copertura di rete mobile"@it ;
-    rdfs:comment "Mobile network coverage level of a stage without coverage along its whole length."@en ,
-                 "Livello di copertura di rete mobile di una tappa priva di copertura per tutta la sua lunghezza."@it ;
+    rdfs:comment "Mobile network coverage level of a stage without coverage along its whole length. Deprecated in version 1.3.0: the competency questions it answered (CQp7.x) were withdrawn from the profile and proposed as an extension of Atlas of Paths; see rdfs:seeAlso. Kept for the stability of published IRIs; it will be removed in version 2.0."@en ,
+                 "Livello di copertura di rete mobile di una tappa priva di copertura per tutta la sua lunghezza. Deprecato nella versione 1.3.0: le competency question a cui rispondeva (CQp7.x) sono state ritirate dal profilo e proposte come estensione di Atlas of Paths; si veda rdfs:seeAlso. Mantenuto per la stabilità degli IRI pubblicati; sarà rimosso nella versione 2.0."@it ;
     pcam:competencyQuestion "CQp7.3" ;
+    owl:deprecated true ;
+    rdfs:seeAlso <https://github.com/a-viani/pcam-ontology/blob/main/docs/aop-extension-proposal.md> ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .

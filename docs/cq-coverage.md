@@ -1,4 +1,4 @@
-# Competency questions and their encoding (profile 1.1)
+# Competency questions and their encoding (profile 1.3)
 
 Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`; expected rows are in `tests/cq/expected.json`. The question text (Italian and English) is in the header of each query.
 
@@ -22,9 +22,9 @@ Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`;
 | CQp6.2 | recognition | `ti:atTime`, `ti:TimeInterval`, `ti:date` | fixture |
 | CQp6.3 | recognition | `core:hasConcept`, `core:Concept` | fixture |
 | CQp6.4 | recognition | `core:hasClassificationSystem`, `core:ClassificationSystem` | fixture |
-| CQp7.1 | path | `route:hasTripPlan` `aop:PathPlan`, `aop:hasTravellingMethod` (`aop:Walking`, `aop:Cycling`), `pcam:maxDetourDistance`, `route:hasRoute` `aop:Pathway` `geo:hasGeometry`/`geo:asWKT` (external), `poi:hasPOICategory`, `clv:hasGeometry` | fixture (GeoSPARQL) |
-| CQp7.2 | path | as CQp7.1, with `poi:hasPOICategory` `pcam:FirstAidPost` | fixture (GeoSPARQL) |
-| CQp7.3 | stage | `pcam:hasMobileCoverage` `pcam:NoMobileCoverage`, `clv:hasGeometry`/`geo:asWKT`, `pcam:FirstAidPost` | fixture (GeoSPARQL) |
+| ~~CQp7.1~~ | path | Withdrawn in 1.3.0 (detour distance): proposed for Atlas of Paths, see [aop-extension-proposal.md](aop-extension-proposal.md). Terms deprecated: `pcam:maxDetourDistance` | — |
+| ~~CQp7.2~~ | path | Withdrawn in 1.3.0 (first-aid posts): proposed for Atlas of Paths. Term deprecated: `pcam:FirstAidPost` | — |
+| ~~CQp7.3~~ | stage | Withdrawn in 1.3.0 (mobile coverage): proposed for Atlas of Paths. Terms deprecated: `pcam:hasMobileCoverage`, `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage` | — |
 | CQp8.1 | path | `aop:encountersPath` (symmetric) | fixture |
 | CQp8.2 | path | `aop:hasTheme`, `aop:PathTheme` (`aop:Archaeological`, `aop:Cultural`, `aop:Historical`, `aop:Religious`, `aop:Naturalistic`) | Disertori + fixture |
 | CQp8.3 | pathway | `l0:hasFirstMember` and `l0:hasLastMember` with the same stop | Disertori + fixture |
@@ -51,7 +51,7 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 
 ## Decisions taken with the author (2026-11-30)
 
-1. **Number of CQs.** The CQ document lists 17 CQs (CQp1.1–CQp6.4). The two CQs on recurrence and continuity of intangible practices (`pcam:hasRecurrencePattern`, `pcam:continuityStatus`, still "da confermare") are deferred to a later version. Profile 1.0 covers 17 CQp; 1.1.0 adds CQp4.4, CQp7.1–CQp7.3 and CQp8.1–CQp8.7 and revises CQp4.2, for 28 CQp in total (2026-12-01).
+1. **Number of CQs.** The CQ document lists 17 CQs (CQp1.1–CQp6.4). The two CQs on recurrence and continuity of intangible practices (`pcam:hasRecurrencePattern`, `pcam:continuityStatus`, still "da confermare") are deferred to a later version. Profile 1.0 covers 17 CQp; 1.1.0 adds CQp4.4, CQp7.1–CQp7.3 and CQp8.1–CQp8.7 and revises CQp4.2, for 28 CQp in total (2026-12-01). 1.3.0 withdraws CQp7.1–CQp7.3 (proposed for Atlas of Paths), for 25 CQp (2026-12-03).
 2. **Intangible practices.** CQp5.1 was anchored on `arco:IntangibleCulturalProperty`, as in the CQ document; since 1.2 the range of `pcam:hasIntangiblePractice` is `cis:CulturalEntity` (author's decision, 2026-12-02, see `docs/xd-iterations.md`, iteration 5). `pcam:IntangiblePractice`, `pcam:IntangiblePracticeType`, `pcam:CraftPractice`, `pcam:RitualPractice` and `pcam:PerformativePractice` are not created.
 3. **Mediation devices.** `pcam:MediationDevice ⊑ l0:Object` is kept: event-like mediation (e.g. guided walks) is out of scope.
 4. **Roles and relationship types.** `pcam:ProducerRole` (individual of `ro:Role`) is added for CQp3.2. The `a-cd:RelationshipType` individuals (`pcam:PhysicalProximity`, `pcam:HistoricalContinuity`, `pcam:DevotionalFunction`, `pcam:CommunityMemory`) are left out of 1.0, since no CQ uses them.
@@ -62,7 +62,12 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 - ~~Issuer per document (CQp4.2).~~ Solved in 1.1: issuers and distributors are stated on each `pcam:AttestationDocument` (`docs/xd-iterations.md`, iteration 4.1).
 - **Recurrence and continuity of intangible practices.** Two CQs deferred to a later version (author's decision, 2026-11-30).
 
-## Detour, first aid and mobile coverage (CQp7.1–CQp7.3, version 1.1)
+## Detour, first aid and mobile coverage (CQp7.1–CQp7.3, versions 1.1–1.2; withdrawn in 1.3.0)
+
+**Withdrawn on 2026-12-03 (author's decision).** The three CQs describe the logistics of a path (how far one may leave the track, where first aid is, where the phone works), not its cultural heritage, and belong to the scope of Atlas of Paths. They leave the profile and become proposals for AoP: [aop-extension-proposal.md](aop-extension-proposal.md). The six terms below are `owl:deprecated` with `rdfs:seeAlso` the proposal, kept until 2.0 because their IRIs are published with a DOI. Their SHACL shapes, GeoSPARQL tests and fixture data are removed; the text below records the 1.1–1.2 design.
+
+**Checklist (section 3) on the 1.3.0 diff.** A: no `rdfs:subClassOf` added or changed. B: no domain or range changed; the deprecated properties keep `aop:PathPlan` → `xsd:decimal` and `aop:PathStage` → `l0:Characteristic`; the AoP terms cited in the proposal (`aop:hasTravellingMethod`, `aop:hasSupportService`, `aop:hasServiceType`, `aop:hasSecurityLevel`, `aop:hasNearbyPointOfInterest`, `aop:encountersPath`) were read in the local file and in the online `latest` release on 2026-12-03, and agree. C: "no coverage term in AoP, ArCo or OntoPiA" rests on the searches of 2026-12-01 (all three) and 2026-12-03 (AoP); "`aop:ServiceType` has no named individuals" holds in both AoP files. D: `owl:deprecated` and `rdfs:seeAlso` are annotations and add no logical axiom; HermiT result unchanged (consistent, 7 upstream unsatisfiable classes, none in `pcam:`). E: the CQ count (25) and the six deprecated terms are the same in the ontology header, README, release notes, this file and the proposal. F: the `aop:` names in the proposal are flagged as proposed, not existing; GeoSPARQL stays flagged as external reuse.
+
 
 Decided with the author on 2026-12-01. The detour buffer is a spatial computation done at query time, not stored as axioms or as materialised buffers.
 
