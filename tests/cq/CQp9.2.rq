@@ -1,0 +1,16 @@
+# CQp9.2
+# IT: Quali percorsi attraversano comuni classificati come aree interne, e con quale classe?
+# EN: Which paths cross municipalities classified as inner areas, and with which class?
+# The classification is external data (external-data/istat-inner-areas-2021-2027.ttl).
+PREFIX aop:   <https://w3id.org/italia/onto/AtlasOfPaths/>
+PREFIX route: <https://w3id.org/italia/onto/Route/>
+PREFIX clv:   <https://w3id.org/italia/onto/CLV/>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX pcam:  <https://w3id.org/pcam/>
+
+SELECT DISTINCT ?path ?innerAreaClass WHERE {
+  ?path a aop:Path ; route:hasRoute|route:hasAltRoute ?pathway .
+  ?pathway a aop:Pathway ; route:crosses ?city .
+  pcam:Snai2021InnerAreas skos:member ?innerAreaClass .
+  ?innerAreaClass skos:member ?city .
+}

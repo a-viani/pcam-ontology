@@ -30,6 +30,10 @@ ONTOLOGY = ROOT / "ontology" / "latest" / "pcam.ttl"
 SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
 DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "instance-data" / "vmvs" / "vmvs-tracks.ttl",
         ROOT / "instance-data" / "disertori" / "disertori.ttl", ROOT / "instance-data" / "disertori" / "disertori-track.ttl",
+        ROOT / "instance-data" / "vmvs" / "vmvs-municipalities.ttl",
+        ROOT / "instance-data" / "disertori" / "disertori-municipalities.ttl",
+        ROOT / "external-data" / "istat-inner-areas-2021-2027.ttl", ROOT / "external-data" / "istat-population.ttl",
+        ROOT / "external-data" / "eu-gi-production-areas.ttl",
         ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
@@ -279,7 +283,8 @@ def shorten(g, v):
         "https://w3id.org/arco/ontology/denotative-description/", "a-dd:").replace(
         "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/", "channel:").replace(
         "https://w3id.org/italia/onto/AtlasOfPaths/", "aop:").replace(
-        "https://w3id.org/arco/ontology/arco/", "arco:")
+        "https://w3id.org/arco/ontology/arco/", "arco:").replace(
+        "https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/", "city:")
 
 
 def run_hermit(tbox, graphs):

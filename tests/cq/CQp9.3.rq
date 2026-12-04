@@ -1,0 +1,23 @@
+# CQp9.3
+# IT: Quali comuni attraversati da un percorso hanno perso popolazione residente fra il 2019 e il 2025?
+# EN: Which municipalities crossed by a path lost resident population between 2019 and 2025?
+# Population is external data (external-data/istat-population.ttl, ISTAT, 1 January).
+PREFIX aop:   <https://w3id.org/italia/onto/AtlasOfPaths/>
+PREFIX route: <https://w3id.org/italia/onto/Route/>
+PREFIX clv:   <https://w3id.org/italia/onto/CLV/>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX pcam:  <https://w3id.org/pcam/>
+PREFIX qb:    <http://purl.org/linked-data/cube#>
+PREFIX sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#>
+PREFIX sdmx-measure:   <http://purl.org/linked-data/sdmx/2009/measure#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?path ?city ?pop2019 ?pop2025 WHERE {
+  ?path a aop:Path ; route:hasRoute|route:hasAltRoute ?pathway .
+  ?pathway a aop:Pathway ; route:crosses ?city .
+  ?o1 qb:dataSet pcam:istatResidentPopulation ; sdmx-dimension:refArea ?city ;
+      sdmx-dimension:refPeriod "2019-01-01"^^xsd:date ; sdmx-measure:obsValue ?pop2019 .
+  ?o2 qb:dataSet pcam:istatResidentPopulation ; sdmx-dimension:refArea ?city ;
+      sdmx-dimension:refPeriod "2025-01-01"^^xsd:date ; sdmx-measure:obsValue ?pop2025 .
+  FILTER (?pop2025 < ?pop2019)
+}

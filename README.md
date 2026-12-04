@@ -18,6 +18,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `shapes/pcam-shapes.ttl` | SHACL shapes for the profile constraints. |
 | `instance-data/vmvs/` | Case-study data for the Via Matildica del Volto Santo (verified facts only). |
 | `instance-data/disertori/` | Second case study: the Sentiero dei disertori (Istoreco partisan trail, Appennino reggiano), for the thematic-route CQs (CQp8.x). Track from Progetto MEMO (ANPI), CC BY 4.0. |
+| `external-data/` | Data that describe municipalities and products, not routes, loaded with the case studies only to answer CQp9.x: ISTAT inner-area classes (SNAI 2021–2027) and resident population, production areas of EU geographical indications. Generated from `external-data/csv/` by `scripts/external_data.py`. ISTAT data CC BY 4.0. |
 | `tests/cq/` | One SPARQL query per competency question and the expected results. |
 | `tests/geosparql/` | Spatial competency questions (CQp7.x, detour and first aid) with their expected results, run with Apache Jena GeoSPARQL (test-only `pom.xml` and `RunGeoSparql.java`). |
 | `tests/fixtures/` | Synthetic test fixtures (example.org IRIs, not case-study data): one that must conform and one that must be rejected. |

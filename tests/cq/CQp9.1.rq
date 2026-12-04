@@ -1,0 +1,15 @@
+# CQp9.1
+# IT: Quali prodotti agroalimentari e vini a denominazione tutelata hanno zona di produzione nei comuni attraversati da un percorso?
+# EN: Which protected food products and wines have a production area in the municipalities crossed by a path?
+# The production areas are external data (external-data/eu-gi-production-areas.ttl).
+PREFIX aop:   <https://w3id.org/italia/onto/AtlasOfPaths/>
+PREFIX route: <https://w3id.org/italia/onto/Route/>
+PREFIX clv:   <https://w3id.org/italia/onto/CLV/>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX pcam:  <https://w3id.org/pcam/>
+
+SELECT DISTINCT ?path ?product WHERE {
+  ?path a aop:Path ; route:hasRoute|route:hasAltRoute ?pathway .
+  ?pathway a aop:Pathway ; route:crosses ?city .
+  ?product clv:hasSpatialCoverage ?city .
+}

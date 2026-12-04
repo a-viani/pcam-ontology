@@ -160,3 +160,23 @@ Before tagging 1.1.0 the whole set was checked again mechanically (`docs/validat
 | `geo:wktLiteral` | same | as above | rdfs:Datatype |
 
 opengis.net itself is still not reachable from the validation environment; `uom:metre` is not verified against an OGC file (it is resolved by Jena's unit registry in the tests).
+
+## Terms used for CQp9.1–CQp9.3 (verified 2026-12-03)
+
+OntoPiA terms: local file and current online release (raw.githubusercontent.com, italia/daf-ontologie-vocabolari-controllati, `Ontologie/<name>/latest`) agree. SKOS: W3C namespace document `https://www.w3.org/2009/08/skos-reference/skos.rdf`, read 2026-12-03. Data Cube and SDMX-RDF: source files of the W3C Recommendation in UKGovLD/publishing-statistical-data (`specs/src/main/vocab/cube.ttl`, `sdmx-dimension.ttl`, `sdmx-measure.ttl`); `https://www.w3.org/ns/qb.ttl` did not resolve on 2026-12-03.
+
+| Term | Local file | Status | Signature |
+|---|---|---|---|
+| `route:crosses` | OntoPA_Route.txt | AGREE (already listed for CQp8.4) | owl:ObjectProperty; rdfs:domain route:Route; rdfs:range clv:SpatialObject |
+| `aop:Pathway` | AOP.txt | AGREE | rdfs:subClassOf route:Route |
+| `clv:City` | OntoPA_CLV.txt (v2.0) | AGREE | rdfs:subClassOf clv:AdminUnitComponent ⊑ clv:AddressComponent ⊑ clv:Feature ⊑ clv:SpatialObject |
+| `clv:hasSpatialCoverage` | OntoPA_CLV.txt (v2.0) | AGREE | owl:ObjectProperty; rdfs:domain owl:Thing; rdfs:range clv:Feature |
+| Municipality IRIs | — | online only | OntoPiA vocabulary `VocabolariControllati/territorial-classifications/cities/cities.ttl` (source ISTAT 2022–2023): concepts typed skos:Concept, clv:City, clv:Feature; skos:notation = ISTAT code; one concept per validity interval |
+| `skos:member` | — | external reuse, verified | owl:ObjectProperty; rdfs:domain skos:Collection; rdfs:range skos:Concept ∪ skos:Collection |
+| `skos:Collection`, `skos:Concept`, `skos:ConceptScheme`, `skos:inScheme`, `skos:prefLabel`, `skos:notation` | — | external reuse, verified | as in the SKOS namespace document |
+| `qb:Observation`, `qb:DataSet` | — | external reuse, verified | owl:Class |
+| `qb:dataSet` | — | external reuse, verified | owl:ObjectProperty; rdfs:domain qb:Observation; rdfs:range qb:DataSet |
+| `sdmx-dimension:refArea`, `sdmx-dimension:refPeriod` | — | external reuse, verified | qb:DimensionProperty; no domain; rdfs:range rdfs:Resource |
+| `sdmx-measure:obsValue` | — | external reuse, verified | qb:MeasureProperty; no domain or range |
+| `dcterms:type` | — | external reuse, verified 2026-12-04 | rdf:Property, subproperty of dc:type; no range on the current DCMI term page; recommended practice is a controlled vocabulary |
+| AGROVOC `c_34241` | — | external reuse by IRI, verified 2026-12-04 | skos:Concept "designation of origin"@en, "Denominazione di origine"@it; alt. labels include protected designation of origin, DOP, DOC; used as `dcterms:type` of PDO concepts |
