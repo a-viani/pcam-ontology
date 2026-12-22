@@ -8,7 +8,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 - Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.3.0` (prior version `https://w3id.org/pcam/1.2.0`)
 - Status: 1.3.0 (released 2026-12-10). Covers 29 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7, CQp9.1–CQp9.4); the logistic CQp7.1–CQp7.3 are withdrawn and proposed as extensions of Atlas of Paths ([docs/aop-extension-proposal.md](docs/aop-extension-proposal.md)), and their six terms are deprecated. See [docs/release-notes.md](docs/release-notes.md)
 - License: [CC BY 4.0](License)
-- DOI (all versions): [10.5281/zenodo.24713628](https://doi.org/10.5281/zenodo.24713628). Release 1.0.0: [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629); release 1.0.1: [10.5281/zenodo.24717311](https://doi.org/10.5281/zenodo.24717311); release 1.1.0: [10.5281/zenodo.24748819](https://doi.org/10.5281/zenodo.24748819); release 1.2.0: [10.5281/zenodo.24773193](https://doi.org/10.5281/zenodo.24773193)
+- DOI (all versions): [10.5281/zenodo.24713628](https://doi.org/10.5281/zenodo.24713628). Release 1.0.0: [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629); release 1.0.1: [10.5281/zenodo.24717311](https://doi.org/10.5281/zenodo.24717311); release 1.1.0: [10.5281/zenodo.24748819](https://doi.org/10.5281/zenodo.24748819); release 1.2.0: [10.5281/zenodo.24773193](https://doi.org/10.5281/zenodo.24773193); release 1.3.0: [10.5281/zenodo.25065288](https://doi.org/10.5281/zenodo.25065288)
 
 ## Repository layout
 
